@@ -1,0 +1,65 @@
+<div class="bg-gray-50 py-16">
+  <div class="container mx-auto px-6 max-w-2xl">
+    <div class="bg-white shadow-lg rounded-xl p-8 border border-gray-100">
+      <h1 class="text-2xl font-bold text-gray-800 mb-6">Create New Todo</h1>
+
+      <form [formGroup]="todoForm" (ngSubmit)="handleSubmit()" class="space-y-5">
+        <div>
+          <label for="taskName" class="block text-sm font-semibold text-gray-600 mb-1">
+            Task Name
+          </label>
+          <input
+            type="text"
+            id="taskName"
+            name="taskName"
+            class="w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:ring focus:ring-blue-200 focus:border-blue-400"
+            formControlName="taskName"
+            placeholder="e.g Buy Groceries"
+          />
+        </div>
+
+        <div>
+          <label for="taskDescription" class="block text-sm font-semibold text-gray-600 mb-1">
+            Task Description
+          </label>
+          <textarea
+            id="taskDescription"
+            name="taskDescription"
+            rows="3"
+            class="w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:ring focus:ring-blue-200 focus:border-blue-400"
+            formControlName="taskDescription"
+            placeholder="e.g Milk, Bread, Eggs"
+          ></textarea>
+        </div>
+
+        <div>
+          <label for="dueDate" class="block text-sm font-semibold text-gray-600 mb-1">
+            Due Date
+          </label>
+          <input
+            type="datetime-local"
+            id="dueDate"
+            name="dueDate"
+            class="w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:ring focus:ring-blue-200 focus:border-blue-400"
+            formControlName="dueDate"
+          />
+        </div>
+
+        <div class="mt-8 flex flex-col sm:flex-row justify-end gap-4">
+          <a
+            routerLink="/todos"
+            class="px-5 py-2 text-center bg-gray-200 text-gray-700 font-medium rounded-md hover:bg-gray-300 transition cursor-pointer"
+          >
+            ← Back to List
+          </a>
+          <button
+            type="submit"
+            class="px-5 py-2 bg-blue-500 text-white font-medium rounded-md hover:bg-blue-600 transition cursor-pointer"
+          >
+            Create
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

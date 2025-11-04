@@ -1,0 +1,134 @@
+<div id="todolist" class="py-5 bg-slate-100">
+  <div class="container mx-auto px-6">
+    <div class="flex flex-col md:flex-row justify-between sm:items-center mb-8">
+      <div>
+        <h1 class="text-3xl font-bold text-gray-800 mb-2">Todolist</h1>
+        <p class="text-gray-600">My simple todolist</p>
+      </div>
+      <form
+        [formGroup]="searchForm"
+        class="mt-4 md:mt-0 flex flex-col sm:flex-row gap-2"
+        (ngSubmit)="handleSubmit()"
+      >
+        <input
+          type="text"
+          placeholder="Search task..."
+          class="px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-400"
+          formControlName="keyword"
+        />
+        <button
+          class="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600 transition cursor-pointer"
+        >
+          Search
+        </button>
+        <a
+          routerLink="/todos/create"
+          class="bg-orange-500 text-center text-white px-4 py-2 rounded-lg hover:bg-orange-600 transition cursor-pointer"
+        >
+          Add New Task
+        </a>
+      </form>
+    </div>
+
+    <div class="overflow-x-auto bg-white rounded-lg shadow">
+      @if(todoList().length > 0) {
+      <table class="min-w-full divide-y divide-slate-500">
+        <thead class="bg-gray-50">
+          <tr>
+            <th
+              class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+            >
+              Item ID
+            </th>
+            <th
+              class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-[200px]"
+            >
+              Task Name
+            </th>
+            <th
+              class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-[300px]"
+            >
+              Task Description
+            </th>
+            <th
+              class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+            >
+              Due Date
+            </th>
+            <th
+              class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+            >
+              Status
+            </th>
+            <th
+              class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+            >
+              Action
+            </th>
+          </tr>
+        </thead>
+        <tbody class="bg-white divide-y divide-gray-200">
+          @for(todo of todoList(); track todo.itemId) {
+          <tr class="hover:bg-gray-50">
+            <td class="px-6 py-4 max-w-[50px] truncate text-sm text-gray-700">
+              {{ todo.itemId }}
+            </td>
+            <td
+              class="px-6 py-4 max-w-[200px] truncate text-sm text-gray-700"
+              [title]="todo.taskName"
+              [class]="todo.isCompleted ? 'line-through' : ''"
+            >
+              {{ todo.taskName }}
+            </td>
+            <td
+              class="px-6 py-4 max-w-[300px] truncate text-sm text-gray-700"
+              [title]="todo.taskDescription"
+              [class]="todo.isCompleted ? 'line-through' : ''"
+            >
+              {{ todo.taskDescription }}
+            </td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700">
+              {{ todo.dueDate }}
+            </td>
+            <td
+              [class]="
+                'px-6 py-4 whitespace-nowrap text-sm font-semibold ' +
+                (todo.isCompleted ? 'text-green-600' : 'text-red-600')
+              "
+            >
+              {{ todo.isCompleted ? 'Completed' : 'Not Completed' }}
+            </td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700 flex gap-2 justify-end">
+              @if(!todo.isCompleted){
+              <a
+                [routerLink]="`/todos/${todo.itemId}`"
+                class="bg-yellow-400 text-white px-2 py-1 rounded hover:bg-yellow-500 transition cursor-pointer"
+              >
+                Edit
+              </a>
+              <button
+                (click)="markAsCompleted(todo.itemId)"
+                class="bg-blue-500 text-white px-2 py-1 rounded hover:bg-blue-600 transition cursor-pointer"
+              >
+                Done
+              </button>
+              }
+              <button
+                (click)="handleDelete(todo.itemId)"
+                class="bg-red-500 text-white px-2 py-1 rounded hover:bg-red-600 transition cursor-pointer"
+              >
+                Delete
+              </button>
+            </td>
+          </tr>
+          }
+        </tbody>
+      </table>
+      } @else {
+      <div class="py-2">
+        <h1 class="text-center">No Task Found.</h1>
+      </div>
+      }
+    </div>
+  </div>
+</div>
